@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipalidad de Cholchol – Región de La Araucanía</title>
+  <meta name="description" content="Municipalidad de Cholchol - Araucanía" />
+  <link href="https://municholchol.cl/g/fonts.css?family=Assistant:regular,300%7CAlfa+Slab+One:300,regular,700%7CAnton:300,regular,700%7COswald:300,regular,700%7CUbuntu:300,regular,700%7CChakra+Petch:300,regular,700%7CHind+Madurai:300,regular,700%7CChanga:300,regular,700&subset=latin&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <style>
+    :root {
+      --bg: #e0f1f0;
+      --bg2: #d1e5e4;
+      --surface: #ffffff;
+      --border: #d8d4c8;
+      --text: #1a1916;
+      --text2: #5a5750;
+      --accent: #215bad;
+      --accent2: #163d75;
+      --accent-light: #d6e3f5;
+      --nav-bg: rgba(224,241,240,0.92);
+      --card-shadow: 0 2px 20px rgba(0,0,0,0.07);
+      --radius: 12px;
+      --font-display: 'Assistant', 'Ubuntu', sans-serif;
+      --font-body: 'Assistant', 'Ubuntu', sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #215bad;
+      --bg2: #1c4d91;
+      --surface: #18417c;
+      --border: #2d65ba;
+      --text: #ffffff;
+      --text2: #d1e5e4;
+      --accent: #e0f1f0;
+      --accent2: #ffffff;
+      --accent-light: rgba(224, 241, 240, 0.15);
+      --nav-bg: rgba(33, 91, 173, 0.92);
+      --card-shadow: 0 2px 24px rgba(0,0,0,0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.4s, color 0.4s;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    nav::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url('https://municholchol.cl/images/147/24327548/loggo-chico-mini-letrasblancas-tvKgkW5VNXE40IuRBlPVbw.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      opacity: 0.1;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800; font-size: 1.4rem;
+      letter-spacing: -0.03em;
+      display: flex; align-items: center; gap: 6px;
+    }
+    [data-theme="dark"] .logo img,
+    [data-theme="dark"] .footer-logo img {
+      content: url('https://municholchol.cl/images/418/15532412/LogoBlanco-1kvrb7hqrbc_97zinKs_0A.png');
+      background: transparent !important;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+      font-size: 0.875rem; font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--text2);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--accent);
+      transform: scaleX(0); transition: transform 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+    .theme-toggle {
+      width: 44px; height: 24px;
+      background: var(--border);
+      border-radius: 999px;
+      border: none; cursor: pointer;
+      position: relative;
+      transition: background 0.3s;
+    }
+    .theme-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--text);
+      transition: transform 0.3s, background 0.3s;
+    }
+    [data-theme="dark"] .theme-toggle::after { transform: translateX(20px); }
+    .toggle-label { font-size: 0.75rem; color: var(--text2); user-select: none; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px; transition: 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--bg); border-bottom: 1px solid var(--border);
+        padding: 1.5rem 5%;
+        gap: 1.5rem;
+      }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .toggle-label { display: none; }
+    }
+
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      pointer-events: none;
+      background-image: url('https://municholchol.cl/images/1920/14828474/dividido.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.15;
+    }
+    [data-theme="dark"] .hero-bg {
+      opacity: 0.08;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      color: var(--text2);
+      font-size: 1rem;
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff;
+      padding: 12px 28px; border-radius: var(--radius);
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 0.9rem; letter-spacing: 0.01em;
+      border: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(33,91,173,0.35);
+    }
+    [data-theme="dark"] .btn-primary {
+      color: #215bad;
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text);
+      padding: 12px 28px; border-radius: var(--radius);
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--border); cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      margin-left: 1rem;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: var(--accent-light); }
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+    }
+    .hero-card-cluster {
+      position: relative; width: 340px; height: 340px;
+    }
+    .hc {
+      position: absolute;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      box-shadow: var(--card-shadow);
+      animation: float 4s ease-in-out infinite;
+    }
+    .hc:nth-child(1) { top: 0; left: 20px; width: 180px; animation-delay: 0s; }
+    .hc:nth-child(2) { top: 80px; right: 0; width: 160px; animation-delay: 1s; }
+    .hc:nth-child(3) { bottom: 20px; left: 0; width: 200px; animation-delay: 2s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hc-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .hc-label { font-size: 0.72rem; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; }
+    .hc-value { font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+
+
+    section { padding: 90px 5%; }
+    .section-inner { max-width: 1200px; margin: auto; }
+    .section-tag {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.04em;
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .section-desc { color: var(--text2); max-width: 520px; line-height: 1.7; }
+
+    #servicios { 
+      background: var(--bg2); 
+      position: relative; 
+      overflow: hidden; 
+    }
+    #servicios::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      pointer-events: none;
+      background-image: url('https://municholchol.cl/images/1200/14069582/PUENTE1.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+    }
+    [data-theme="dark"] #servicios::before {
+      opacity: 0.06;
+    }
+    #servicios .container {
+      position: relative; z-index: 1;
+    }
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.1); border-color: var(--accent); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 48px; height: 48px;
+      background: var(--accent-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .service-name {
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .service-desc { font-size: 0.875rem; color: var(--text2); line-height: 1.65; }
+    #loading-services {
+      text-align: center; color: var(--text2);
+      padding: 3rem 0; font-size: 0.9rem;
+    }
+
+    #nosotros {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    #nosotros::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      pointer-events: none;
+      background-image: url('https://municholchol.cl/images/1200/14633344/baseparabannercanaldeyoutube.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+    }
+    [data-theme="dark"] #nosotros::before {
+      opacity: 0.06;
+    }
+    #nosotros .container {
+      position: relative; z-index: 1;
+    }
+
+    .about-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .about-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      text-align: center;
+    }
+    .about-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--accent);
+    }
+    .about-stat-label { font-size: 0.78rem; color: var(--text2); margin-top: 2px; }
+    .about-stat:first-child { grid-column: span 2; }
+    .mission-vision { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .mv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1rem 1.4rem;
+    }
+    .mv-card h4 { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .mv-card p { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+
+    @media (max-width: 900px) {
+      .about-visual { order: -1; }
+    }
+
+    #contacto { 
+      background: var(--bg2); 
+      position: relative; 
+      overflow: hidden; 
+    }
+    #contacto::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 0;
+      pointer-events: none;
+      background-image: url('https://municholchol.cl/images/1200/14052231/PLAZAYFRONTISMUNICIPALIDAD1.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+    }
+    [data-theme="dark"] #contacto::before {
+      opacity: 0.06;
+    }
+    #contacto .container {
+      position: relative; z-index: 1;
+    }
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem;
+    }
+    .contact-detail {
+      display: flex; gap: 0.8rem; align-items: flex-start;
+      margin-bottom: 1.2rem;
+    }
+    .contact-detail-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--accent-light);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .contact-detail-text { font-size: 0.875rem; line-height: 1.5; }
+    .contact-detail-text strong { display: block; font-weight: 600; margin-bottom: 2px; }
+    .contact-detail-text span { color: var(--text2); }
+
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.4rem;
+      box-shadow: var(--card-shadow);
+    }
+    .contact-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 1.6rem;
+    }
+    .form-group label .req { color: var(--accent); margin-left: 2px; }
+    [data-theme="dark"]
+    [data-theme="dark"]
+    [data-theme="dark"] option {
+      background: var(--bg);
+      color: #ffffff;
+    }
+    .form-control.error { border-color: #e53e3e; }
+    .form-control.success { border-color: #38a169; }
+    .error-msg {
+      font-size: 0.78rem; color: #e53e3e;
+      margin-top: 4px; display: none;
+    }
+    .error-msg.visible { display: block; }
+    select
+    textarea
+    .form-submit-old {
+      width: 100%;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 8px;
+      padding: 12px;
+      font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, color 0.2s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: var(--accent2); transform: translateY(-1px); }
+    [data-theme="dark"] .form-submit-old {
+      color: #215bad;
+    }
+    .form-success {
+      display: none;
+      text-align: center; padding: 2rem 1rem;
+    }
+    .form-success.visible { display: block; }
+    .form-success-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .form-success p { color: var(--text2); font-size: 0.9rem; margin-top: 0.4rem; }
+
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 800; font-size: 1.1rem;
+    }
+    .footer-logo span { color: var(--accent); }
+    footer p { font-size: 0.8rem; color: var(--text2); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    .toast {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      background: var(--text); color: var(--bg);
+      padding: 12px 20px; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 500;
+      transform: translateY(80px); opacity: 0;
+      transition: 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="logo"><img src="https://municholchol.cl/images/147/24327548/loggo-chico-mini-letrasblancas-tvKgkW5VNXE40IuRBlPVbw.png" alt="Municipalidad de Cholchol" style="height: 63px; width: auto; background: var(--accent); padding: 0 8px; border-radius: 6px;" /></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" onclick="cerrarMenu()">Home</a></li>
+    <li><a href="#servicios" onclick="cerrarMenu()">Trámites y Servicios</a></li>
+    <li><a href="#nosotros" onclick="cerrarMenu()">Nuestra Municipalidad</a></li>
+    <li><a href="#contacto" onclick="cerrarMenu()">Contáctenos</a></li>
+  </ul>
+  <div class="nav-right">
+    <span id="themeToggle" style="display: flex; align-items: center; gap: 0.5rem;">
+      <span class="toggle-label" id="themeLabel">🌙</span>
+      <button class="theme-toggle" aria-label="Cambiar tema"></button>
+    </span>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="row align-items-center">
+    <div class="col-md-6 reveal">
+      <a href="#servicios"><span class="hero-tag">Gestión y Desarrollo Comunal</span></a>
+      <h1 class="hero-title">
+        Bienvenidos a la <em>Municipalidad</em> de Cholchol
+      </h1>
+      <p class="hero-sub">
+        Trabajamos día a día para brindar mejores servicios, desarrollo y bienestar a todos los habitantes de la comuna de Cholchol, Región de La Araucanía.
+      </p>
+      <div>
+        <a href="#servicios" class="btn-primary">Ver Trámites →</a>
+        <a href="#contacto" class="btn-secondary">Contáctenos</a>
+      </div>
+    </div>
+    <div class="col-md-6 hero-visual reveal d-none d-md-flex justify-content-center">
+      <div class="hero-card-cluster">
+        <div class="hc">
+          <a title="Ver Información del Municipio" href="#nosotros">
+            <div class="hc-icon">🚀</div>
+            <div class="hc-label">Programas Sociales</div>
+          </a>
+          <div class="hc-value">+11.000 en ejecución</div>
+        </div>
+        <div class="hc">
+          <a title="Ver Servicios" href="#servicios">
+            <div class="hc-icon">⭐</div>
+            <div class="hc-label">Trámites</div>
+          </a>
+          <div class="hc-value">100% Online</div>
+        </div>
+        <div class="hc">
+          <a title="Ver Información de Contacto" href="#contacto">
+            <div class="hc-icon">🌎</div>
+            <div class="hc-label">Ubicación</div>
+          </a>
+          <div class="hc-value">La Araucanía</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="servicios">
+  <div class="container section-inner">
+    <div class="services-header reveal">
+      <div>
+        <p class="section-tag"><a href="#servicios">Servicios a la Comunidad</a></p>
+        <h2 class="section-title">Trámites y Servicios</h2>
+        <p class="section-desc">Accede a los servicios municipales y realiza tus trámites de forma más rápida y sencilla.</p>
+      </div>
+    </div>
+    <div id="loading-services">Cargando servicios...</div>
+    <div class="row g-4" id="servicesGrid" style="display:none"></div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="container section-inner">
+    <div class="row align-items-center">
+    <div class="col-lg-6 about-visual reveal order-2 order-lg-1" id="aboutStats">
+      <div class="about-stat">
+        <div class="about-stat-num">2004</div>
+        <div class="about-stat-label">Fundación Comuna</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">+11.000</div>
+        <div class="about-stat-label">Habitantes</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">+50</div>
+        <div class="about-stat-label">Programas Sociales</div>
+      </div>
+    </div>
+    <div class="col-lg-6 reveal order-1 order-lg-2 mb-5 mb-lg-0">
+      <p class="section-tag"><a href="#nosotros">Nuestra Comuna</a></p>
+      <h2 class="section-title">Nuestra Municipalidad</h2>
+      <p class="section-desc" id="aboutDesc">Cargando información...</p>
+      <div class="mission-vision" id="misionVision"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="contacto">
+  <div class="container section-inner">
+    <div class="reveal" style="margin-bottom:3rem">
+      <p class="section-tag"><a href="#contacto">Consultas Ciudadanas</a></p>
+      <h2 class="section-title">Contáctenos</h2>
+    </div>
+    <div class="row g-5 contact-grid">
+      <div class="col-lg-5 contact-info reveal">
+        <h3>Información de contacto</h3>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <strong>Dirección</strong>
+            <span>José Joaquín Pérez 449<br>Cholchol, Región de La Araucanía – Chile</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <strong>Teléfono</strong>
+            <span>+56 452 734200</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">
+            <strong>Email</strong>
+            <span>contacto@municholchol.cl <br><a href="mailto:alcaldia@municholchol.cl">alcaldia@municholchol.cl</a></span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🌐</div>
+          <div class="contact-detail-text">
+            <strong>Web</strong>
+            <span><a href="https://municholchol.cl">www.municholchol.cl</a></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 contact-form reveal">
+        <h3><span id="titulo-nombre">Envíanos un mensaje</span></h3>
+        <div id="formContent">
+          <div class="mb-3">
+            <label for="nombre" class="form-label fw-semibold">Nombre completo <span class="text-danger">*</span></label>
+            <input type="text" id="nombre" class="form-control" placeholder="Ej: Juan Pérez González" maxlength="100" />
+            <span class="error-msg" id="err-nombre">Ingrese su nombre completo.</span>
+          </div>
+          <div class="mb-3">
+            <label for="correo" class="form-label fw-semibold">Correo electrónico <span class="text-danger">*</span></label>
+            <input type="email" id="correo" class="form-control" placeholder="Ej: correo@ejemplo.com" maxlength="100" />
+            <span class="error-msg" id="err-correo">Ingrese un correo electrónico válido.</span>
+          </div>
+          <div class="mb-3">
+            <label for="servicio" class="form-label fw-semibold">Servicio de interés <span class="text-danger">*</span></label>
+            <select id="servicio" class="form-select">
+              <option value="">— Selecciona un servicio —</option>
+              <option value="Dirección de Desarrollo Comunitario (DIDECO)">Dirección de Desarrollo Comunitario (DIDECO)</option>
+              <option value="Dirección de Obras Municipales (DOM)">Dirección de Obras Municipales (DOM)</option>
+              <option value="Tránsito y Permisos de Circulación">Tránsito y Permisos de Circulación</option>
+              <option value="Salud Municipal o Educación">Salud Municipal o Educación</option>
+            </select>
+            <span class="error-msg" id="err-servicio">Por favor, selecciona un servicio.</span>
+          </div>
+          <div class="mb-3">
+            <label for="mensaje" class="form-label fw-semibold">Mensaje <span class="text-danger">*</span></label>
+            <textarea id="mensaje" class="form-control" placeholder="Describe brevemente tu consulta o proyecto..."></textarea>
+            <span class="error-msg" id="err-mensaje">El mensaje debe tener al menos 12 caracteres.</span>
+          </div>
+          <button class="btn w-100 fw-bold mt-2 py-2" style="background: var(--accent); color: #fff; border: none; border-radius: 8px; font-family: var(--font-display);" id="btnSubmit" onclick="enviarFormulario()">Enviar mensaje</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✅</div>
+          <h4 style="font-family:var(--font-display);font-weight:700">¡Mensaje enviado!</h4>
+          <p>Gracias por contactarnos. Te responderemos pronto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <a href="#home"><div class="footer-logo"><img src="https://municholchol.cl/images/147/24327548/loggo-chico-mini-letrasblancas-tvKgkW5VNXE40IuRBlPVbw.png" alt="Municipalidad de Cholchol" style="height: 130px; width: auto; background: var(--accent); padding: 4px 8px; border-radius: 6px;" /></div></a>
+  <p><a href="#nosotros">© 2026 Municipalidad de Cholchol</a> · <a href="#contacto">José Joaquín Pérez 449, Cholchol, La Araucanía, Chile</a></p>
+  <a href="#servicios"><p style="font-size:0.78rem;color:var(--text2)">Gestión y Desarrollo Comunal</p></a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const SERVICES_JSON = {
+    services: [
+      {
+        id: 1,
+        name: "DIDECO",
+        description: "Programas sociales, subsidios, registro social de hogares y asistencia a la comunidad de Cholchol para mejorar la calidad de vida de nuestros vecinos.",
+        icon: "🤝"
+      },
+      {
+        id: 2,
+        name: "Dirección de Obras Municipales",
+        description: "Gestión de permisos de edificación, regularizaciones, subdivisión de predios e inspecciones de obras dentro de la comuna.",
+        icon: "🏗️"
+      },
+      {
+        id: 3,
+        name: "Departamento de Tránsito",
+        description: "Obtención y renovación de licencias de conducir, permisos de circulación y gestión del tránsito vehicular en la comuna.",
+        icon: "🚗"
+      },
+      {
+        id: 4,
+        name: "Salud y Educación",
+        description: "Atención primaria de salud en nuestros CESFAM y postas rurales, y gestión de establecimientos educacionales municipales.",
+        icon: "🏥"
+      }
+    ]
+  };
+
+  const ABOUT_JSON = {
+    company: "Municipalidad de Cholchol",
+    description: "La Municipalidad de Cholchol es la institución encargada de la administración local de la comuna, ubicada en la Provincia de Cautín, Región de La Araucanía. Nuestro propósito es impulsar el desarrollo económico, social y cultural, preservando nuestras raíces mapuches y el entorno natural.",
+    mission: "Promover el desarrollo integral de la comuna de Cholchol mediante una gestión municipal transparente, participativa y eficiente, mejorando la calidad de vida de todos los habitantes.",
+    vision: "Hacer de Cholchol una comuna próspera, sustentable y orgullosa de su identidad intercultural, siendo un referente de bienestar en La Araucanía.",
+    values: ["Servicio Público", "Transparencia", "Interculturalidad", "Compromiso"]
+  };
+
+  function loadServicios() {
+    setTimeout(() => {
+      const grid = document.getElementById('servicesGrid');
+      const loader = document.getElementById('loading-services');
+      const data = SERVICES_JSON;
+
+      const sel = document.getElementById('servicio');
+      sel.innerHTML = '<option value="">— Selecciona un servicio —</option>';
+      data.services.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.name;
+        opt.textContent = s.name;
+        sel.appendChild(opt);
+      });
+
+      data.services.forEach((s, i) => {
+        const col = document.createElement('div');
+        col.className = 'col-md-6 col-lg-3';
+        const card = document.createElement('div');
+        card.className = 'service-card reveal h-100';
+        card.style.transitionDelay = `${i * 0.08}s`;
+        card.innerHTML = `
+          <div class="service-icon">${s.icon}</div>
+          <div class="service-name">${s.name}</div>
+          <div class="service-desc">${s.description}</div>
+        `;
+        col.appendChild(card);
+        grid.appendChild(col);
+      });
+
+      loader.style.display = 'none';
+      grid.style.display = 'flex';
+      initReveal();
+    }, 500);
+  }
+
+  function loadNosotros() {
+    setTimeout(() => {
+      const data = ABOUT_JSON;
+      document.getElementById('aboutDesc').textContent = data.description;
+      const mv = document.getElementById('misionVision');
+      mv.innerHTML = `
+        <div class="mv-card">
+          <h4><a href="#nosotros">🎯 Misión</a></h4>
+          <p>${data.mission}</p>
+        </div>
+        <div class="mv-card">
+          <h4><a href="#nosotros">🔭 Visión</a></h4>
+          <p>${data.vision}</p>
+        </div>
+        <div class="mv-card">
+          <h4><a href="#nosotros">💎 Valores</a></h4>
+          <p>${data.values.join(' · ')}</p>
+        </div>
+      `;
+    }, 300);
+  }
+
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const label = document.getElementById('themeLabel');
+
+  const saved = localStorage.getItem('theme');
+  if (saved) { html.setAttribute('data-theme', saved);
+    html.setAttribute('data-bs-theme', saved); label.textContent = saved === 'dark' ? '☀️' : '🌙'; }
+
+  toggle.addEventListener('click', () => {
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', next);
+    html.setAttribute('data-bs-theme', next);
+    label.textContent = next === 'dark' ? '☀️' : '🌙';
+    localStorage.setItem('theme', next);
+  });
+
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  function cerrarMenu() { document.getElementById('navLinks').classList.remove('open'); }
+
+  function initReveal() {
+    const els = document.querySelectorAll('.reveal:not(.visible)');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => obs.observe(el));
+  }
+
+  function validar(id, errorId, condition) {
+    const el = document.getElementById(id);
+    const err = document.getElementById(errorId);
+    if (condition(el.value)) {
+      el.classList.remove('error'); el.classList.add('success');
+      err.classList.remove('visible');
+      if (id === 'nombre') {
+        document.getElementById('titulo-nombre').textContent = "Hola " + el.value.trim() + ", envíanos un mensaje";
+      }
+      return true;
+    } else {
+      el.classList.add('error'); el.classList.remove('success');
+      err.classList.add('visible');
+      if (id === 'nombre') {
+        document.getElementById('titulo-nombre').textContent = 'Envíanos un mensaje';
+      }
+      return false;
+    }
+  }
+
+  function validarCampos() {
+    const fields = [
+      { id: 'nombre', errorId: 'err-nombre', condition: v => v.trim().split(' ').filter(Boolean).length >= 2 && v.length <= 100, event: 'input' },
+      { id: 'correo', errorId: 'err-correo', condition: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), event: 'input' },
+      { id: 'servicio', errorId: 'err-servicio', condition: v => v !== '', event: 'change' },
+      { id: 'mensaje', errorId: 'err-mensaje', condition: v => v.trim().length >= 12, event: 'input' }
+    ];
+
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      el.addEventListener(f.event, () => {
+        validar(f.id, f.errorId, f.condition);
+      });
+    });
+  }
+
+  function enviarFormulario() {
+    const v1 = validar('nombre', 'err-nombre', v => v.trim().split(' ').filter(Boolean).length >= 2 && v.length <= 100);
+    const vCorreo = validar('correo', 'err-correo', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()));
+    const v2 = validar('servicio', 'err-servicio', v => v !== '');
+    const v3 = validar('mensaje', 'err-mensaje', v => v.trim().length >= 12 );
+
+    if (!v1) { document.getElementById('nombre').focus(); return; }
+    if (!vCorreo) { document.getElementById('correo').focus(); return; }
+    if (!v2) { document.getElementById('servicio').focus(); return; }
+    if (!v3) { document.getElementById('mensaje').focus(); return; }
+
+    const data = {
+      nombre: document.getElementById('nombre').value.trim(),
+      correo: document.getElementById('correo').value.trim(),
+      servicio: document.getElementById('servicio').value,
+      mensaje: document.getElementById('mensaje').value.trim()
+    };
+
+    console.log('%c📬 Municipalidad de Cholchol – Formulario de Contacto', 'color:#215bad;font-size:14px;font-weight:bold');
+    console.table(data);
+    console.log('Datos completos:', JSON.stringify(data, null, 2));
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('titulo-nombre').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('visible');
+    verNotificacion('✅ Formulario enviado.');
+  }
+
+  function verNotificacion(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  loadServicios();
+  loadNosotros();
+  initReveal();
+  validarCampos();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
